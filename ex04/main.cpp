@@ -26,10 +26,10 @@ void read_file(std::string filename,std::ifstream &iFile, std::string s1,std::st
     std::string line;
     std::ofstream outfile;
 
-    filename = filename + ".replace";
-    outfile.open(filename.c_str(),std::ios::out);
     if (std::getline(iFile, line))
     {
+        filename = filename + ".replace";
+        outfile.open(filename.c_str(),std::ios::out);
         search_and_replace(outfile , line, s1, s2);
         while(std::getline(iFile, line))
             search_and_replace(outfile, line, s1, s2);
