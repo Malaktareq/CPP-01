@@ -31,7 +31,7 @@ void Harl::complain(std::string level)
   for (int i = 0 ; i < 4; i++)
   {
     if(level == str[i])
-        (this->*actions[i])();
+      (this->*actions[i])();
   }
   std::cout << "Invalid level: " << level << std::endl;
 }

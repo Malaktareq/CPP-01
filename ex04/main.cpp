@@ -9,14 +9,16 @@ void search_and_replace(std::ofstream &outfile, std::string &line, std::string s
     std::string before;
     static int len = s1.length(); 
 
+    x = 0;
     while (1)
     {
-        x = line.find(s1);
+        x = line.find(s1,x);
         if (std::string::npos == x)
             break; 
         before = line.substr(0 , x);
         after = line.substr(x + len);
         line = before + s2 + after;
+        x += s1.length();
     }
     outfile << line << std::endl;
 }
@@ -46,7 +48,7 @@ void check_arguments(const char* filename, std::string s1, std::string s2)
 {
     std::ifstream iFile;
 
-    if (s1.empty() || s1 == s2 || s2.find(s1) != std::string::npos)
+    if (s1.empty())
     {
         std::cout << "invalid args" << std::endl;
         return ;

@@ -2,8 +2,6 @@
 
 int main()
 {
-    int x =5;
-    int &ref=x, *ptr, k;
     std::string str = "HI THIS IS BRAIN";
     std::string *stringPTR = &str;
     std::string &stringREF = str;
